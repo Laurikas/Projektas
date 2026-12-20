@@ -18,9 +18,6 @@ const Terms_Of_Service = (props) => {
                     data-role="Header"
                     className="TOS-header max-width-container"
                 >
-                    <script>
-                        window.onload = function() {window.scrollTo(0, 0)}
-                    </script>
                     <div className="TOS-navbar1">
                         <div className="TOS-container1"></div>
                         <div className="TOS-middle">

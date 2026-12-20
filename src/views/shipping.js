@@ -18,9 +18,6 @@ const Shipping = (props) => {
                     data-role="Header"
                     className="shipping-header max-width-container"
                 >
-                    <script>
-                        window.onload = function() {window.scrollTo(0, 0)}
-                    </script>
                     <div className="shipping-navbar1">
                         <div className="shipping-container1"></div>
                         <div className="shipping-middle">

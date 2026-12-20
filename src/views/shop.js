@@ -19,9 +19,6 @@ const Shop = (props) => {
                     data-role="Header"
                     className="shop-header max-width-container"
                 >
-                    <script>
-                        window.onload = function() {window.scrollTo(0, 0)}
-                    </script>
                     <div className="shop-navbar1">
                         <div className="shop-container1"></div>
                         <div className="shop-middle">

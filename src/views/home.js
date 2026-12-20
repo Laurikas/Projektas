@@ -7,6 +7,7 @@ import SectionHeading from '../components/section-heading'
 import CategoryCard from '../components/category-card'
 import ItemCard from '../components/item-card'
 import './home.css'
+import cover from '../playground_assets/cover-1500h.png'
 import PastedImg from '../playground_assets/pastedimage-f4k4-200h.png'
 import AmberWithInsectsImg from '../playground_assets/amber with insects-1500w.png'
 import PrayerBeads from '../playground_assets/prayer beads-1500w.jpg'
@@ -30,11 +31,6 @@ const Home = (props) => {
       </Helmet>
       <div className="home-navbar">
         <header data-role="Header" className="home-header max-width-container">
-        <script>
-        window.onload = function() {
-        window.scrollTo(0,0)
-        }
-        </script>
           <div className="home-container01">
             <div className="home-navbar1">
               <div className="home-container02">
@@ -78,17 +74,17 @@ const Home = (props) => {
         </header>
       </div>
       <div className="home-main">
-        <div className="home-hero">
+        <div className="home-hero" style={{ backgroundImage: `url(${cover})` }}>
           <h1 className="home-text14">
             <span>Natural Baltic Amber Products</span>
             <br></br>
           </h1>
-          <button className="home-button button">
+          <Link to="/shop" className="home-button button">
             <span>
               <span className="home-text18">Shop Now</span>
               <br></br>
             </span>
-          </button>
+          </Link>
         </div>
         <div className="section-container column">
           <div className="max-width-container">

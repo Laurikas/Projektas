@@ -18,11 +18,6 @@ const Contact = (props) => {
           data-role="Header"
           className="contact-header max-width-container"
         >
-          <script>
-          window.onload = function() {
-          window.scrollTo(0,0)
-          }
-          </script>
           <div className="contact-navbar1">
             <div className="contact-container1">
             </div>

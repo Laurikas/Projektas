@@ -18,7 +18,6 @@ const AboutUs = (props) => {
           data-role="Header"
           className="about-us-header max-width-container"
         >
-          <script>window.onload = function() {window.scrollTo(0, 0)}</script>
           <div className="about-us-navbar1">
             <div className="about-us-container1"></div>
             <div className="about-us-middle">

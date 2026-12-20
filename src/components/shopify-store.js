@@ -5,29 +5,36 @@ const STORE_CREDS = {
   storefrontAccessToken: 'fe31b82335eecdc5ce34ee81c2b38a74', // previously apiKey, now deprecated
 }
 
-const ShopifyBuy = window.ShopifyBuy
-const client = ShopifyBuy.buildClient(STORE_CREDS)
-const ui = ShopifyBuy.UI.init(client)
-
-const ShopifyStore = (props) => {
-  const [collections, setCollections] = useState()
+const ShopifyStore = () => {
+  const [collections, setCollections] = useState(null)
+  const ui = React.useRef(null)
 
   useEffect(() => {
-    if (ShopifyBuy) {
-      // const buttonTemplate = '<div class="{{data.classes.product.buttonWrapper}}" data-element="product.buttonWrapper"><button {{#data.buttonDisabled}}disabled{{/data.buttonDisabled}} class="{{data.classes.product.button}} {{data.buttonClass}}" data-element="product.button">{{data.buttonText}}</button></div>';
-
-      const loadShopifyCollections = async () => {
-        const shopifyCollections = await client.collection.fetchAllWithProducts()
-        setCollections(shopifyCollections)
+    let active = true
+    async function loadCollections() {
+      try {
+        const shopify = window.ShopifyBuy
+        if (!shopify?.buildClient || !shopify.UI?.init) {
+          throw new Error('Shopify SDK unavailable')
+        }
+        const client = shopify.buildClient(STORE_CREDS)
+        ui.current = shopify.UI.init(client)
+        const result = await client.collection.fetchAllWithProducts()
+        if (active) setCollections(result)
+      } catch (error) {
+        if (active) setCollections([])
       }
-
-      loadShopifyCollections()
     }
+    loadCollections()
+    return () => { active = false }
   }, [])
+
+  if (!collections) return <p role="status">Loading collections…</p>
+  if (!collections.length) return <p role="status">Collections are currently unavailable. Please try again later.</p>
 
   const handleCollectionClick = (selectedCollection) => {
     const productIds = selectedCollection.products.map((product) => product.id.split('Product/').pop())
-    ui.createComponent('productSet', {
+    ui.current.createComponent('productSet', {
       id: productIds,
       node: document.getElementById('products-list'),
       options: {

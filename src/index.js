@@ -1,6 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom'
-import { HashRouter as Router, Route } from 'react-router-dom'
+import { HashRouter as Router, Route, useLocation } from 'react-router-dom'
 
 import './style.css'
 import Shipping from './views/shipping'
@@ -11,11 +11,19 @@ import Shop from './views/shop'
 import Return from './views/return-policy'
 import Terms_Of_Service from './views/Terms_Of_Service'
 
-console.log('test')
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  React.useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
+
 const App = () => {
   return (
     <Router>
       <div>
+        <ScrollToTop />
         <Route component={Shipping} exact path="/shipping" />
         <Route component={Home} exact path="/" />
         <Route component={AboutUs} exact path="/about-us" />

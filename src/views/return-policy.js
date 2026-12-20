@@ -18,9 +18,6 @@ const Return = (props) => {
                     data-role="Header"
                     className="return-policy-header max-width-container"
                 >
-                    <script>
-                        window.onload = function() {window.scrollTo(0, 0)}
-                    </script>
                     <div className="return-policy-navbar1">
                         <div className="return-policy-container1"></div>
                         <div className="return-policy-middle">
